@@ -1,0 +1,12 @@
+
+apiVersion: 1
+
+providers:
+  - name: Student Manager
+    orgId: 1
+    folder: Student Manager
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /var/lib/grafana/dashboards
