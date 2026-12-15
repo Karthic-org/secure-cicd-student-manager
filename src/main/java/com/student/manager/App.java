@@ -5,6 +5,8 @@ import static spark.Spark.*;
 import com.google.gson.Gson;
 import java.util.ArrayList;
 import java.util.List;
+import io.prometheus.client.Counter;
+import io.prometheus.client.exporter.HTTPServer;
 
 public class App {
 
@@ -22,12 +24,23 @@ public class App {
 
     static List<Task> tasks = new ArrayList<>();
     static Gson gson = new Gson();
+    static final Counter REQUESTS = Counter.build()
+    .name("student_manager_requests_total")
+    .help("Total number of requests to Student Task Manager")
+    .register();
 
     public static void main(String[] args) {
 
         port(4567);
+        try {
+    new HTTPServer(9400);
+    System.out.println("Prometheus metrics available on port 9400");
+} catch (Exception e) {
+    throw new RuntimeException(e);
+}
 
         get("/", (req, res) -> {
+            REQUESTS.inc();
             res.type("text/html");
             return """
                 <html>
@@ -125,11 +138,13 @@ public class App {
         });
 
         get("/tasks", (req, res) -> {
+            REQUESTS.inc();
             res.type("application/json");
             return gson.toJson(tasks);
         });
 
         post("/tasks", (req, res) -> {
+            REQUESTS.inc();
             TaskData data = gson.fromJson(req.body(), TaskData.class);
 
             if (data == null || data.name == null || data.name.isBlank()) {
@@ -143,6 +158,7 @@ public class App {
         });
 
         put("/tasks/:id", (req, res) -> {
+            REQUESTS.inc();
             int id = Integer.parseInt(req.params(":id"));
 
             for (Task task : tasks) {
@@ -157,6 +173,7 @@ public class App {
         });
 
         delete("/tasks/:id", (req, res) -> {
+            REQUESTS.inc();
             int id = Integer.parseInt(req.params(":id"));
 
             boolean removed = tasks.removeIf(task -> task.id == id);
