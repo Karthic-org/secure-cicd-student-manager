@@ -1,4 +1,4 @@
-# Student Task Manager
+# Student Task Manager -BUILD AUTOMATION
 
 A Java-based web application built using Maven.
 
