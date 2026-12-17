@@ -21,7 +21,7 @@ pipeline {
             echo 'Student Manager CI Pipeline Successful!'
         }
         failure {
-            echo 'Student Manager CI Pipeline Failed!'
+            echo 'Student Manager CI Pipeline Failed! failers'
         }
     }
 }
