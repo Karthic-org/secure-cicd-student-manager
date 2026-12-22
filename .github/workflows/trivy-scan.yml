@@ -16,7 +16,7 @@ jobs:
       - name: Scan Docker image with Trivy
         uses: aquasecurity/trivy-action@v0.36.0
         with:
-          image-ref: 'docker.io/manjunathbr/student-manager:latest'
+          image-ref: 'docker.io/jeevan069/student-manager:latest'
           format: 'table'
           severity: 'HIGH,CRITICAL'
           ignore-unfixed: true
